@@ -5,7 +5,7 @@
    а кнопки реєстрації (data-reg-cta) стають неактивними з написом «Реєстрацію закрито». */
 
 import { qs, qsa, setLinkDisabled } from '../core/dom.js';
-import { pad2 } from '../utils/format.js';
+import { pad2, plural } from '../utils/format.js';
 import { timeLeft, eventPhase } from '../domain/countdown.js';
 
 const PHASE_TEXT = {
@@ -55,6 +55,8 @@ export function initCountdown() {
     const left = timeLeft(start);
     Object.keys(parts).forEach((key) => {
       parts[key].textContent = pad2(left[key]);
+      const unit = parts[key].nextElementSibling;
+      unit.textContent = plural(left[key], ...unit.dataset.forms.split('|'));
     });
   }
 

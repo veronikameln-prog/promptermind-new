@@ -29,8 +29,8 @@
 
   <!-- Стилі: один зібраний файл — Tailwind + власні стилі (src/styles/). Збирання: npm run build:css -->
   <!-- Цифри таймера мають бути готові до першого показу сторінки -->
-  <link rel="preload" as="script" href="src/js/pages/countdown-first-paint.js?v=20261207">
-  <link rel="stylesheet" href="css/main.css?v=20261130e">
+  <link rel="preload" as="script" href="src/js/pages/countdown-first-paint.js?v=20261207b">
+  <link rel="stylesheet" href="css/main.css?v=20261207b">
 </head>
 <body class="is-intensive bg-white font-body text-gray-900 antialiased">
   <!-- SVG-спрайт іконок (Tabler Icons, MIT) -->
@@ -150,12 +150,12 @@
           <div class="relative flex flex-col gap-3 sm:gap-5 md:gap-6">
             <p class="font-heading text-xs font-bold uppercase tracking-wider text-violet-100 sm:text-sm" data-countdown-label>До початку інтенсиву</p>
             <ul class="grid grid-cols-4 gap-2 sm:gap-3 md:gap-4 lg:grid-cols-2">
-              <li class="flex flex-col items-center rounded-xl bg-white/15 py-2.5 ring-1 ring-white/25 sm:rounded-2xl sm:py-4 md:py-6"><span class="font-heading text-[28px] font-extrabold leading-none tabular-nums sm:text-5xl md:text-6xl xl:text-7xl" data-countdown-days>–</span><span class="mt-1 text-[11px] text-violet-100 sm:mt-2 sm:text-sm">днів</span></li>
-              <li class="flex flex-col items-center rounded-xl bg-white/15 py-2.5 ring-1 ring-white/25 sm:rounded-2xl sm:py-4 md:py-6"><span class="font-heading text-[28px] font-extrabold leading-none tabular-nums sm:text-5xl md:text-6xl xl:text-7xl" data-countdown-hours>–</span><span class="mt-1 text-[11px] text-violet-100 sm:mt-2 sm:text-sm">годин</span></li>
-              <li class="flex flex-col items-center rounded-xl bg-white/15 py-2.5 ring-1 ring-white/25 sm:rounded-2xl sm:py-4 md:py-6"><span class="font-heading text-[28px] font-extrabold leading-none tabular-nums sm:text-5xl md:text-6xl xl:text-7xl" data-countdown-minutes>–</span><span class="mt-1 text-[11px] text-violet-100 sm:mt-2 sm:text-sm">хвилин</span></li>
-              <li class="flex flex-col items-center rounded-xl bg-white/15 py-2.5 ring-1 ring-white/25 sm:rounded-2xl sm:py-4 md:py-6"><span class="font-heading text-[28px] font-extrabold leading-none tabular-nums sm:text-5xl md:text-6xl xl:text-7xl" data-countdown-seconds>–</span><span class="mt-1 text-[11px] text-violet-100 sm:mt-2 sm:text-sm">секунд</span></li>
+              <li class="flex flex-col items-center rounded-xl bg-white/15 py-2.5 ring-1 ring-white/25 sm:rounded-2xl sm:py-4 md:py-6"><span class="font-heading text-[28px] font-extrabold leading-none tabular-nums sm:text-5xl md:text-6xl xl:text-7xl" data-countdown-days>–</span><span class="mt-1 text-[11px] text-violet-100 sm:mt-2 sm:text-sm" data-forms="день|дні|днів">днів</span></li>
+              <li class="flex flex-col items-center rounded-xl bg-white/15 py-2.5 ring-1 ring-white/25 sm:rounded-2xl sm:py-4 md:py-6"><span class="font-heading text-[28px] font-extrabold leading-none tabular-nums sm:text-5xl md:text-6xl xl:text-7xl" data-countdown-hours>–</span><span class="mt-1 text-[11px] text-violet-100 sm:mt-2 sm:text-sm" data-forms="година|години|годин">годин</span></li>
+              <li class="flex flex-col items-center rounded-xl bg-white/15 py-2.5 ring-1 ring-white/25 sm:rounded-2xl sm:py-4 md:py-6"><span class="font-heading text-[28px] font-extrabold leading-none tabular-nums sm:text-5xl md:text-6xl xl:text-7xl" data-countdown-minutes>–</span><span class="mt-1 text-[11px] text-violet-100 sm:mt-2 sm:text-sm" data-forms="хвилина|хвилини|хвилин">хвилин</span></li>
+              <li class="flex flex-col items-center rounded-xl bg-white/15 py-2.5 ring-1 ring-white/25 sm:rounded-2xl sm:py-4 md:py-6"><span class="font-heading text-[28px] font-extrabold leading-none tabular-nums sm:text-5xl md:text-6xl xl:text-7xl" data-countdown-seconds>–</span><span class="mt-1 text-[11px] text-violet-100 sm:mt-2 sm:text-sm" data-forms="секунда|секунди|секунд">секунд</span></li>
             </ul>
-            <script src="src/js/pages/countdown-first-paint.js?v=20261207"></script>
+            <script src="src/js/pages/countdown-first-paint.js?v=20261207b"></script>
             <p class="flex flex-wrap items-center gap-x-4 gap-y-1 font-heading text-xs font-semibold sm:text-sm">
               <span class="inline-flex items-center gap-2"><svg class="h-4 w-4" aria-hidden="true"><use href="#icon-calendar"></use></svg>Неділя, 21 березня</span>
               <span class="inline-flex items-center gap-2"><svg class="h-4 w-4" aria-hidden="true"><use href="#icon-clock"></use></svg>10:00–17:00</span>
@@ -252,8 +252,8 @@
           <figure class="flex flex-col overflow-hidden rounded-[--media-radius] border-2 border-brand-200 bg-white shadow-[--media-shadow] lg:sticky lg:top-24 lg:self-start" data-reveal>
             <div class="flex items-center gap-3 bg-gradient-to-br from-brand to-indigo-600 p-4 text-white sm:gap-4 sm:p-5 md:p-6">
               <span class="flex h-14 w-14 shrink-0 flex-col items-center justify-center overflow-hidden rounded-2xl bg-white sm:h-16 sm:w-16 text-center shadow-soft" aria-hidden="true">
-                <span class="w-full bg-rose-600 py-0.5 font-heading text-[10px] font-bold uppercase tracking-wider text-white">Лист</span>
-                <span class="font-heading text-2xl font-extrabold leading-tight text-gray-900">22</span>
+                <span class="w-full bg-rose-600 py-0.5 font-heading text-[10px] font-bold uppercase tracking-wider text-white">Бер</span>
+                <span class="font-heading text-2xl font-extrabold leading-tight text-gray-900">21</span>
               </span>
               <div class="flex min-w-0 flex-col gap-0.5">
                 <p class="font-heading text-base font-extrabold leading-tight sm:text-lg">ШІ-інтенсив PrompterMind</p>
@@ -268,7 +268,7 @@
             </div>
             <figcaption class="flex flex-col items-stretch gap-2 border-t border-brand-200 p-3 sm:flex-row sm:p-4 sm:items-center sm:justify-between md:px-6">
               <span class="inline-flex items-center gap-2 text-sm text-gray-600"><svg class="h-4 w-4 text-brand" aria-hidden="true"><use href="#icon-calendar"></use></svg>Подія в Google Календарі</span>
-              <a class="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border-2 border-brand px-4 font-heading text-sm font-semibold text-brand transition duration-200 hover:bg-brand hover:text-white focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D0%A8%D0%86-%D1%96%D0%BD%D1%82%D0%B5%D0%BD%D1%81%D0%B8%D0%B2+PrompterMind&amp;dates=20270321T080000Z%2F20270321T150000Z&amp;location=%D0%B2%D1%83%D0%BB.+%D0%A1%D1%82%D0%B5%D0%BF%D0%B0%D0%BD%D0%B0+%D0%91%D0%B0%D0%BD%D0%B4%D0%B5%D1%80%D0%B8%2C+12%2C+%D0%9B%D1%8C%D0%B2%D1%96%D0%B2" target="_blank" rel="noopener">+ Додати у свій календар<span class="sr-only"> (відкриється в новій вкладці)</span></a>
+              <a class="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border-2 border-brand px-4 font-heading text-sm font-semibold text-brand transition duration-200 hover:bg-brand hover:text-white focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D0%A8%D0%86-%D1%96%D0%BD%D1%82%D0%B5%D0%BD%D1%81%D0%B8%D0%B2+PrompterMind&amp;dates=20270321T080000Z%2F20270321T150000Z&amp;location=%D0%9B%D1%8C%D0%B2%D1%96%D0%B2" target="_blank" rel="noopener">+ Додати у свій календар<span class="sr-only"> (відкриється в новій вкладці)</span></a>
             </figcaption>
           </figure>
         </div>
@@ -584,6 +584,6 @@
   </footer>
 
   <!-- Уся логіка — у src/js/ (ES-модулі); точка входу сторінки: -->
-  <script type="module" src="src/js/pages/intensive.js?v=20261130e"></script>
+  <script type="module" src="src/js/pages/intensive.js?v=20261207b"></script>
 </body>
 </html>
