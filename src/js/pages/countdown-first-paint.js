@@ -6,7 +6,11 @@
     list.style.display = 'none';
     return;
   }
+  const plural = new Intl.PluralRules('uk');
   [left / 86400, (left / 3600) % 24, (left / 60) % 60, left % 60].forEach((value, i) => {
-    list.children[i].firstElementChild.textContent = String(Math.floor(value)).padStart(2, '0');
+    const [number, unit] = list.children[i].children;
+    const n = Math.floor(value);
+    number.textContent = String(n).padStart(2, '0');
+    unit.textContent = unit.dataset.forms.split('|')[['one', 'few', 'many'].indexOf(plural.select(n))];
   });
 })(document.currentScript.previousElementSibling);

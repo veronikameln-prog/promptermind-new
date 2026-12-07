@@ -119,9 +119,7 @@ npm run check       # усі import вказують на наявні файл�
 - **API** — Render (автодеплой після push), база — PostgreSQL на Neon; кожен push перевіряють тести в GitHub Actions.
 
 ## Що далі
-- ~~Юніт-тести для `src/js/domain/` (розрахунок ціни й промокоди)~~ — готово, `npm test`
 - E2E-тести форм (Playwright): заявка, пробний урок, реєстрація на інтенсив
-- ~~Бекенд для заявок: збереження, перевірка промокодів на сервері, сповіщення~~ — готово, див. [promptermind-api](https://github.com/veronikameln-prog/promptermind-api)
 
 ## Автор
 **Вероніка Мельничук** — дизайн, фронтенд і бекенд · [GitHub](https://github.com/veronikameln-prog)
