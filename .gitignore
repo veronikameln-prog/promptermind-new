@@ -9,3 +9,7 @@ desktop.ini
 # Залежності та логи (на майбутнє)
 node_modules/
 *.log
+
+# Звіти браузерних тестів
+test-results/
+playwright-report/

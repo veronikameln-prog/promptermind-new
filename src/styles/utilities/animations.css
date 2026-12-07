@@ -15,7 +15,7 @@
   }
 
   .hero-enter > * {
-    animation: fade-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation: fade-up 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
 
   .hero-enter > :nth-child(2) { animation-delay: 0.12s; }
@@ -98,6 +98,12 @@
       transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0s);
   }
 
+  /* Перехід за якорем (anchor-scroll.js вмикає .cv-off): блоки видно одразу, лишається тільки рух */
+  .cv-off .reveal {
+    opacity: 1;
+    transition-property: transform;
+  }
+
   .reveal--zoom {
     transform: translateY(24px) scale(0.94);
   }
@@ -133,10 +139,10 @@
   }
 }
 
+/* Без opacity: текст першого екрана видно одразу */
 @keyframes fade-up {
   from {
-    opacity: 0;
-    transform: translateY(32px);
+    transform: translateY(16px);
   }
 }
 

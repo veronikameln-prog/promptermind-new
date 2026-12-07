@@ -29,6 +29,9 @@ jobs:
       - name: Юніт-тести (ціни, валідація, форматування, адмінка)
         run: npm test
 
+      - name: Форми в браузері (Playwright, Chrome уже є на сервері GitHub)
+        run: npm run test:e2e
+
       - name: Імпорти модулів і скрипти сторінок на місці
         run: npm run check
 

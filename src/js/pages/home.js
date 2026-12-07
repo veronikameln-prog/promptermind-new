@@ -4,7 +4,6 @@
 import { boot } from '../core/boot.js';
 import { layoutComponents } from './layout.js';
 import { initHeroParallax } from '../components/hero-parallax.js';
-import { initStatCounters } from '../components/stat-counters.js';
 import { initTicker } from '../components/ticker.js';
 import { initBenefits } from '../components/benefits.js';
 import { initProjectTabs } from '../components/project-tabs.js';
@@ -18,7 +17,6 @@ import { initServerWarmup } from '../components/server-warmup.js';
 boot([
   ...layoutComponents,
   initHeroParallax,
-  initStatCounters,
   initTicker,
   initBenefits,
   initProjectTabs,

@@ -1,4 +1,0 @@
-node_modules
-# Вихідні стилі потрібні лише для збирання css/main.css (src/js — це код сайту, його деплоїмо)
-src/styles
-.github
