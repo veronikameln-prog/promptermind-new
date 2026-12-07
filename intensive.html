@@ -28,6 +28,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Montserrat:wght@700;800&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
 
   <!-- Стилі: один зібраний файл — Tailwind + власні стилі (src/styles/). Збирання: npm run build:css -->
+  <!-- Цифри таймера мають бути готові до першого показу сторінки -->
+  <link rel="preload" as="script" href="src/js/pages/countdown-first-paint.js?v=20261207">
   <link rel="stylesheet" href="css/main.css?v=20261130e">
 </head>
 <body class="is-intensive bg-white font-body text-gray-900 antialiased">
@@ -153,17 +155,7 @@
               <li class="flex flex-col items-center rounded-xl bg-white/15 py-2.5 ring-1 ring-white/25 sm:rounded-2xl sm:py-4 md:py-6"><span class="font-heading text-[28px] font-extrabold leading-none tabular-nums sm:text-5xl md:text-6xl xl:text-7xl" data-countdown-minutes>–</span><span class="mt-1 text-[11px] text-violet-100 sm:mt-2 sm:text-sm">хвилин</span></li>
               <li class="flex flex-col items-center rounded-xl bg-white/15 py-2.5 ring-1 ring-white/25 sm:rounded-2xl sm:py-4 md:py-6"><span class="font-heading text-[28px] font-extrabold leading-none tabular-nums sm:text-5xl md:text-6xl xl:text-7xl" data-countdown-seconds>–</span><span class="mt-1 text-[11px] text-violet-100 sm:mt-2 sm:text-sm">секунд</span></li>
             </ul>
-            <!-- Перші цифри ставимо одразу під час розбору HTML: модулі виконуються пізніше, і без цього таймер спершу порожній.
-                 Далі щосекунди оновлює countdown.js -->
-            <script>
-              (function (list) {
-                var left = Math.floor((new Date(list.closest('[data-countdown]').dataset.countdown) - Date.now()) / 1000);
-                if (left < 0) { list.style.display = 'none'; return; }
-                [left / 86400, left / 3600 % 24, left / 60 % 60, left % 60].forEach(function (value, i) {
-                  list.children[i].firstElementChild.textContent = String(Math.floor(value)).padStart(2, '0');
-                });
-              })(document.currentScript.previousElementSibling);
-            </script>
+            <script src="src/js/pages/countdown-first-paint.js?v=20261207"></script>
             <p class="flex flex-wrap items-center gap-x-4 gap-y-1 font-heading text-xs font-semibold sm:text-sm">
               <span class="inline-flex items-center gap-2"><svg class="h-4 w-4" aria-hidden="true"><use href="#icon-calendar"></use></svg>Неділя, 21 березня</span>
               <span class="inline-flex items-center gap-2"><svg class="h-4 w-4" aria-hidden="true"><use href="#icon-clock"></use></svg>10:00–17:00</span>
