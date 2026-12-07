@@ -371,7 +371,7 @@
 }
 
 @keyframes bn-in {
-  from { opacity: 0; transform: translateY(28px); }
+  from { transform: translateY(28px); }
 }
 
 @keyframes bn-float {

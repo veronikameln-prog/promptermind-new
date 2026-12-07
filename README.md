@@ -1,10 +1,14 @@
-# PrompterMind — лендинг AI-курсу для підлітків
+# PrompterMind — лендинг ШІ-курсу для підлітків
 
 **Демо:** https://veronikameln-prog.github.io/promptermind-new/ · [сторінка інтенсиву](https://veronikameln-prog.github.io/promptermind-new/intensive.html)<br>
 **Бекенд:** [promptermind-api](https://github.com/veronikameln-prog/promptermind-api) · [документація API (Swagger)](https://promptermind-api.onrender.com/api/docs/) · [адмінка в демо-режимі](https://veronikameln-prog.github.io/promptermind-new/admin.html?demo)
 
-Адаптивний лендинг вигаданої онлайн-школи штучного інтелекту для підлітків 13–17 років і окрема сторінка одноденного офлайн-інтенсиву у Львові. Форми працюють по-справжньому: заявки й реєстрації йдуть на власний бекенд, зберігаються в PostgreSQL, а переглядати їх можна в адмінці. Pet-проєкт для портфоліо: дизайн, верстка, фронтенд і бекенд — мої, без фреймворків і конструкторів на фронтенді.
+Адаптивний лендинг вигаданої онлайн-школи штучного інтелекту для підлітків 13–17 років і окрема сторінка одноденного офлайн-інтенсиву у Львові. Форми працюють по-справжньому: заявки й реєстрації йдуть на власний бекенд, зберігаються в PostgreSQL, а переглядати їх можна в адмінці. Pet-проєкт для портфоліо, без фреймворків і конструкторів на фронтенді.
 
+**Як я працювала з AI.** Значну частину коду написано разом із Claude Code: такі коміти мають підпис `Co-Authored-By: Claude`. Ідея, вимоги, рішення про вигляд і поведінку сайту та приймання результату — мої.
+
+> **[English version](README.en.md)**
+>
 > *EN: A responsive landing page for a fictional AI school for teens (Ukrainian UI) with a real backend. Vanilla JS with ES modules, a small custom store, pure domain logic, Tailwind CSS build, WCAG AA contrast, works from 320 px. Forms post to my own Node.js + Express + PostgreSQL API (validation, rate limiting, Telegram notifications), and a password-protected admin page lists leads and event registrations.*
 
 ![Перший екран на десктопі](docs/screenshots/desktop.jpg)
@@ -91,6 +95,7 @@ src/
     pages/                   точки входу сторінок
     utils/                   форматування (гривні, відмінювання)
 tests/                       юніт-тести чистої логіки (node:test, без залежностей)
+e2e/                         браузерні тести трьох форм (Playwright)
 scripts/check-imports.mjs    перевірка, що всі import і скрипти сторінок існують
 ```
 
@@ -108,6 +113,7 @@ npm install
 npm run build:css   # одноразове збирання src/styles → css/main.css
 npm run watch:css   # перезбирання при змінах
 npm test            # юніт-тести: ціни й промокоди, валідація, форматування, підписи адмінки
+npm run test:e2e    # форми в справжньому Chrome (Playwright, відповіді API підмінено)
 npm run check       # усі import вказують на наявні файли й експорти
 ```
 
@@ -119,9 +125,10 @@ npm run check       # усі import вказують на наявні файл�
 - **API** — Render (автодеплой після push), база — PostgreSQL на Neon; кожен push перевіряють тести в GitHub Actions.
 
 ## Що далі
-- E2E-тести форм (Playwright): заявка, пробний урок, реєстрація на інтенсив
+- Англійська версія сайту
+- Кнопка видалення заявок в адмінці (зараз видаляються лише реєстрації)
 
 ## Автор
-**Вероніка Мельничук** — дизайн, фронтенд і бекенд · [GitHub](https://github.com/veronikameln-prog)
+**Вероніка Мельничук** · [GitHub](https://github.com/veronikameln-prog)
 
 PrompterMind — вигаданий бренд; ціни, розклад і відгуки на сайті демонстраційні, окремих пошти й Telegram-каналу немає — усі звернення йдуть через форми.

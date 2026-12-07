@@ -18,6 +18,11 @@
   text-align: center;
 }
 
+/* Телефон: мітка, текст і посилання одним абзацом — смужка на два рядки, а не на чотири */
+@media (max-width: 639px) {
+  .demo-strip { display: block; padding: 6px 16px; font-size: 12px; }
+}
+
 .demo-strip__tag {
   flex-shrink: 0;
   border-radius: 999px;
