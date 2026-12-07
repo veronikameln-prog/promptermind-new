@@ -148,11 +148,22 @@
           <div class="relative flex flex-col gap-3 sm:gap-5 md:gap-6">
             <p class="font-heading text-xs font-bold uppercase tracking-wider text-violet-100 sm:text-sm" data-countdown-label>До початку інтенсиву</p>
             <ul class="grid grid-cols-4 gap-2 sm:gap-3 md:gap-4 lg:grid-cols-2">
-              <li class="flex flex-col items-center rounded-xl bg-white/15 py-2.5 ring-1 ring-white/25 sm:rounded-2xl sm:py-4 md:py-6"><span class="font-heading text-[28px] font-extrabold leading-none tabular-nums sm:text-5xl md:text-6xl xl:text-7xl" data-countdown-days>00</span><span class="mt-1 text-[11px] text-violet-100 sm:mt-2 sm:text-sm">днів</span></li>
-              <li class="flex flex-col items-center rounded-xl bg-white/15 py-2.5 ring-1 ring-white/25 sm:rounded-2xl sm:py-4 md:py-6"><span class="font-heading text-[28px] font-extrabold leading-none tabular-nums sm:text-5xl md:text-6xl xl:text-7xl" data-countdown-hours>00</span><span class="mt-1 text-[11px] text-violet-100 sm:mt-2 sm:text-sm">годин</span></li>
-              <li class="flex flex-col items-center rounded-xl bg-white/15 py-2.5 ring-1 ring-white/25 sm:rounded-2xl sm:py-4 md:py-6"><span class="font-heading text-[28px] font-extrabold leading-none tabular-nums sm:text-5xl md:text-6xl xl:text-7xl" data-countdown-minutes>00</span><span class="mt-1 text-[11px] text-violet-100 sm:mt-2 sm:text-sm">хвилин</span></li>
-              <li class="flex flex-col items-center rounded-xl bg-white/15 py-2.5 ring-1 ring-white/25 sm:rounded-2xl sm:py-4 md:py-6"><span class="font-heading text-[28px] font-extrabold leading-none tabular-nums sm:text-5xl md:text-6xl xl:text-7xl" data-countdown-seconds>00</span><span class="mt-1 text-[11px] text-violet-100 sm:mt-2 sm:text-sm">секунд</span></li>
+              <li class="flex flex-col items-center rounded-xl bg-white/15 py-2.5 ring-1 ring-white/25 sm:rounded-2xl sm:py-4 md:py-6"><span class="font-heading text-[28px] font-extrabold leading-none tabular-nums sm:text-5xl md:text-6xl xl:text-7xl" data-countdown-days>–</span><span class="mt-1 text-[11px] text-violet-100 sm:mt-2 sm:text-sm">днів</span></li>
+              <li class="flex flex-col items-center rounded-xl bg-white/15 py-2.5 ring-1 ring-white/25 sm:rounded-2xl sm:py-4 md:py-6"><span class="font-heading text-[28px] font-extrabold leading-none tabular-nums sm:text-5xl md:text-6xl xl:text-7xl" data-countdown-hours>–</span><span class="mt-1 text-[11px] text-violet-100 sm:mt-2 sm:text-sm">годин</span></li>
+              <li class="flex flex-col items-center rounded-xl bg-white/15 py-2.5 ring-1 ring-white/25 sm:rounded-2xl sm:py-4 md:py-6"><span class="font-heading text-[28px] font-extrabold leading-none tabular-nums sm:text-5xl md:text-6xl xl:text-7xl" data-countdown-minutes>–</span><span class="mt-1 text-[11px] text-violet-100 sm:mt-2 sm:text-sm">хвилин</span></li>
+              <li class="flex flex-col items-center rounded-xl bg-white/15 py-2.5 ring-1 ring-white/25 sm:rounded-2xl sm:py-4 md:py-6"><span class="font-heading text-[28px] font-extrabold leading-none tabular-nums sm:text-5xl md:text-6xl xl:text-7xl" data-countdown-seconds>–</span><span class="mt-1 text-[11px] text-violet-100 sm:mt-2 sm:text-sm">секунд</span></li>
             </ul>
+            <!-- Перші цифри ставимо одразу під час розбору HTML: модулі виконуються пізніше, і без цього таймер спершу порожній.
+                 Далі щосекунди оновлює countdown.js -->
+            <script>
+              (function (list) {
+                var left = Math.floor((new Date(list.closest('[data-countdown]').dataset.countdown) - Date.now()) / 1000);
+                if (left < 0) { list.style.display = 'none'; return; }
+                [left / 86400, left / 3600 % 24, left / 60 % 60, left % 60].forEach(function (value, i) {
+                  list.children[i].firstElementChild.textContent = String(Math.floor(value)).padStart(2, '0');
+                });
+              })(document.currentScript.previousElementSibling);
+            </script>
             <p class="flex flex-wrap items-center gap-x-4 gap-y-1 font-heading text-xs font-semibold sm:text-sm">
               <span class="inline-flex items-center gap-2"><svg class="h-4 w-4" aria-hidden="true"><use href="#icon-calendar"></use></svg>Неділя, 21 березня</span>
               <span class="inline-flex items-center gap-2"><svg class="h-4 w-4" aria-hidden="true"><use href="#icon-clock"></use></svg>10:00–17:00</span>
