@@ -32,7 +32,7 @@ npm run test:e2e
 
 ## Working with AI
 
-A large part of the code was written together with Claude Code. Those commits carry a `Co-Authored-By: Claude` line. The idea, the requirements, the decisions about how the site looks and behaves, and the acceptance of the result are mine.
+Part of the code was written together with Claude Code. Those commits carry a `Co-Authored-By: Claude` line. The idea, the requirements, the decisions about how the site looks and behaves, and the acceptance of the result are mine.
 
 ## Author
 
